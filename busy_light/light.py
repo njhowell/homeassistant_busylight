@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import logging
-
+from typing import Any
 
 from njhowell_busylight import Auth, BusyLightAPI
 import voluptuous as vol
@@ -11,16 +11,8 @@ import voluptuous as vol
 import homeassistant.helpers.config_validation as cv
 
 from homeassistant.components.light import (
-    ATTR_BRIGHTNESS,
-    ATTR_COLOR_TEMP,
     ATTR_RGB_COLOR,
-    ATTR_TRANSITION,
-    ATTR_XY_COLOR,
-    COLOR_MODE_BRIGHTNESS,
-    COLOR_MODE_COLOR_TEMP,
-    COLOR_MODE_ONOFF,
-    COLOR_MODE_RGB,
-    SUPPORT_TRANSITION,
+    ColorMode,
     PLATFORM_SCHEMA,
     LightEntity,
 )
@@ -90,7 +82,7 @@ class BusyLight(LightEntity):
         self._state = None
         self._brightness = None
         self._supported_color_modes = set()
-        self._supported_color_modes.add(COLOR_MODE_RGB)
+        self._supported_color_modes.add(ColorMode.RGB)
         self._rgb_color = [0,0,255]
 
 
@@ -108,7 +100,7 @@ class BusyLight(LightEntity):
     def color_mode(self) -> str:
         """Return the current color mode of the light."""
         
-        return COLOR_MODE_RGB
+        return ColorMode.RGB
 
     @property
     def brightness(self) -> int:
